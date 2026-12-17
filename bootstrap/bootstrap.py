@@ -1,24 +1,16 @@
 """Core bootstrapping logic which powers the `boot` extension including parallelization and return type inference."""
 
+from collections.abc import Callable
 from copy import copy
-from inspect import signature, Signature
-from typing import Any, Callable, List, Dict, Union, Optional, Tuple
-
-import sys
-
-if sys.version_info < (3, 10):
-    from typing_extensions import ParamSpec
-else:
-    from typing import ParamSpec
-
-from joblib import Parallel, delayed
+from inspect import Signature, signature
+from typing import Any, ParamSpec
 
 import numpy as np
 import pandas as pd
+from joblib import Parallel, delayed
 
-
-BFUNC_INPUT = Union[pd.DataFrame, pd.Series]
-BFUNC_OUTPUT = Union[pd.DataFrame, pd.Series]
+BFUNC_INPUT = pd.DataFrame | pd.Series
+BFUNC_OUTPUT = pd.DataFrame | pd.Series
 BFUNC = Callable[[BFUNC_INPUT], BFUNC_INPUT]
 
 P = ParamSpec("P")
@@ -36,7 +28,7 @@ def get_return_type(bfunc: BFUNC) -> type:
 
 def infer_return_type(
     df: BFUNC_INPUT, bfunc: BFUNC, **kwargs: P.kwargs
-) -> Tuple[BFUNC, type]:
+) -> tuple[BFUNC, type]:
     """Infer the return type of a bootstrap function.
 
     Args:
@@ -108,7 +100,7 @@ class SeriesFunction:
         return s
 
 
-def get_bfunc_processor(return_type: type) -> Union[DataFrameFunction, SeriesFunction]:
+def get_bfunc_processor(return_type: type) -> DataFrameFunction | SeriesFunction:
     """Get the appropriate bootstrap function processor."""
     if return_type == pd.DataFrame:
         return DataFrameFunction()
@@ -132,7 +124,7 @@ def create_inner_loop_func(
     return inner_loop
 
 
-LOOP_FUNC = Callable[[Callable[[int], BFUNC_OUTPUT], int], List[BFUNC_OUTPUT]]
+LOOP_FUNC = Callable[[Callable[[int], BFUNC_OUTPUT], int], list[BFUNC_OUTPUT]]
 
 
 def loop(inner_loop_func, B):
@@ -155,10 +147,10 @@ def bootstrap(
     bfunc_input: BFUNC_INPUT,
     bfunc: BFUNC,
     B: int = 100,
-    sample_kwargs: Optional[Dict[str, Any]] = None,
-    parallel: Optional[Parallel] = None,
+    sample_kwargs: dict[str, Any] | None = None,
+    parallel: Parallel | None = None,
     **kwargs: P.kwargs,
-) -> Union[pd.DataFrame, pd.Series]:
+) -> pd.DataFrame | pd.Series:
     """Core bootstrap function.
 
     Args:
