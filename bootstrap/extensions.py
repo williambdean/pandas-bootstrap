@@ -14,20 +14,12 @@ ser.boot.get_samples(...)
 
 """
 
-import sys
-from typing import Any, Dict, Optional, Union
-
-if sys.version_info < (3, 10):
-    from typing_extensions import ParamSpec
-else:
-    from typing import ParamSpec
-
-from joblib import Parallel
+from typing import Any, ParamSpec
 
 import pandas as pd
+from joblib import Parallel
 
-from bootstrap.bootstrap import bootstrap, BFUNC
-
+from bootstrap.bootstrap import BFUNC, bootstrap
 
 P = ParamSpec("P")
 
@@ -42,10 +34,10 @@ class AccessorMixin:
         self,
         bfunc: BFUNC,
         B: int = 100,
-        sample_kwargs: Dict[str, Any] = None,
-        parallel: Optional[Parallel] = None,
+        sample_kwargs: dict[str, Any] | None = None,
+        parallel: Parallel | None = None,
         **kwargs: P.kwargs,
-    ) -> Union[pd.Series, pd.DataFrame]:
+    ) -> pd.Series | pd.DataFrame:
         """Get bootstrap samples of the object.
 
         Args:

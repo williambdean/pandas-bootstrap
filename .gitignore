@@ -1,5 +1,6 @@
 layouts/
 __marimo__/
+worktrees/
 
 .python-version
 

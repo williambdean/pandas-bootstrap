@@ -2,13 +2,10 @@
 
 from __future__ import annotations
 
-from typing import List, Union
-
-import pandas as pd
 import numpy as np
+import pandas as pd
 
-
-ArrayLike = Union[List, np.ndarray, pd.Series]
+ArrayLike = list | np.ndarray | pd.Series
 
 
 def different_mean_and_sigma(

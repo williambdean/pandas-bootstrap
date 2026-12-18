@@ -3,7 +3,7 @@ name = "pandas-bootstrap"
 version = "0.3.0"
 description = "Statistical Bootstrap with Pandas made easy"
 authors = [{ name = "Will Dean", email = "wd60622@gmail.com" }]
-requires-python = ">=3.9,<4.0"
+requires-python = ">=3.10,<4.0"
 readme = "README.md"
 license = "MIT"
 classifiers = [
@@ -13,7 +13,6 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -23,7 +22,6 @@ classifiers = [
 dependencies = [
     "pandas>=1.0.0",
     "joblib>=1.1.1,<2",
-    "typing_extensions ; python_version < '3.10'",
 ]
 
 [project.urls]
@@ -85,7 +83,6 @@ legacy_tox_ini = """
         py312
         py311
         py310
-        py39
 
     [testenv]
     deps =
